@@ -75,7 +75,7 @@ export function validateSystem(data: unknown): ValidationResult<JohnnyDecimalSys
     return { success: true, data: validated as JohnnyDecimalSystem };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { success: false, error: error.errors[0]?.message || 'Invalid format' };
+      return { success: false, error: error.issues[0]?.message || 'Invalid format' };
     }
     return { success: false, error: 'Invalid format' };
   }
@@ -87,7 +87,7 @@ export function validateDomains(data: unknown): ValidationResult<JohnnyDecimalSy
     return { success: true, data: validated.domains as JohnnyDecimalSystem[] };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { success: false, error: error.errors[0]?.message || 'Invalid format' };
+      return { success: false, error: error.issues[0]?.message || 'Invalid format' };
     }
     return { success: false, error: 'Invalid format' };
   }
